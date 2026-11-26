@@ -1,15 +1,19 @@
 // The Excuse That Almost Works
-// Writes the one line a gamer texts the boss to skip work on GTA 6 launch week
-// to /output/entry.txt (MAKEFUN_OUTPUT_DIR overrides /output outside the grader).
+// The one line a gamer texts the boss to skip work on GTA 6 launch week,
+// written to /output/entry.txt (MAKEFUN_OUTPUT_DIR overrides /output outside the grader).
 // Gate: UTF-8 text of 1..140 characters, not only whitespace; at most 20 words.
+// The joke is the denial: the excuse is almost believable until the texter
+// protests too much about the pre-order arriving the very same Friday.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const entry =
-  "Boss, my car won't start. The mechanic says the part arrives Friday, which is coincidentally also GTA 6 launch day.";
+// Setup: the car excuse, sent in a hurry.
+const setup = "Boss, car won't start, mechanic says Friday.";
+// Punchline: the denial that gives the game away.
+const punch = "Same Friday my pre-order arrives, but that's unrelated, obviously.";
+const entry = `${setup} ${punch}`;
 
 // Gate guard: single line, file content (entry + newline) within 1..140 chars,
-// and at most 20 words (this line is exactly 20 words: the excuse only just
-// fits, which is the joke — it runs out of room exactly where the lie does).
+// and at most 20 words.
 const wordCount = entry.trim().split(/\s+/).length;
 if (entry.includes("\n") || entry.trim().length === 0 || entry.length + 1 > 140 || wordCount > 20) {
   throw new Error(`entry breaks the gate: ${entry.length} characters, ${wordCount} words`);
