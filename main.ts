@@ -9,7 +9,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // Setup: the car excuse, sent in a hurry.
 const setup = "Boss, car won't start, mechanic says Friday.";
 // Punchline: the denial that gives the game away.
-const punch = "Same Friday my pre-order arrives, but that's unrelated, obviously.";
+const punch = "Same Friday my pre-order arrives — totally unrelated, I swear.";
 const entry = `${setup} ${punch}`;
 
 // Gate guard: single line, file content (entry + newline) within 1..140 chars,
